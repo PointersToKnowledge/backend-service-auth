@@ -1,0 +1,5 @@
+/home/lanphgphm/Projects/goose-asterisk/backend/service-auth/src/test/java/com/auth/AuthApplicationTests.java
+/home/lanphgphm/Projects/goose-asterisk/backend/service-auth/src/test/java/com/auth/repository/InvalidatedTokenRepositoryTest.java
+/home/lanphgphm/Projects/goose-asterisk/backend/service-auth/src/test/java/com/auth/repository/PlayerRepositoryTest.java
+/home/lanphgphm/Projects/goose-asterisk/backend/service-auth/src/test/java/com/auth/service/AuthServiceTest.java
+/home/lanphgphm/Projects/goose-asterisk/backend/service-auth/src/test/java/com/auth/service/JwtServiceTest.java

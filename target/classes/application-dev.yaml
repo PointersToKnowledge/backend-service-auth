@@ -1,0 +1,50 @@
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  application:
+    name: auth
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:elden}
+    username: ${DB_USER:kuromi}
+    password: ${DB_PASSWORD:kuromi}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: ${SHOW_SQL:true}
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 3003
+
+logging:
+  level:
+    root: INFO
+    com:
+      grace: DEBUG
+  file:
+    name: /logs/application.log
+  pattern:
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+grace-service:
+  url: ${GRACE_SERVICE_URL:http://127.0.0.1:3001}
+graph-service:
+  url: ${GRAPH_SERVICE_URL:http://127.0.0.1:3002}
+
+jwt: 
+  secret: ${JWT_SECRET:abcDefghijklmnoPqrstuvwxyz123456}
+  expiration: ${JWT_EXPIRATION:31536000000}
+
+management: 
+  endpoints: 
+    web: 
+      exposure: 
+        include: health,info,metrics
+  endpoint: 
+    health: 
+      show-details: when_authorized
